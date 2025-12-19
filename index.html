@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aadhar Password Generator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* CARD */
+.card {
+    background: #0d1117;
+    padding: 30px;
+    width: 360px;
+    border-radius: 18px;
+    box-shadow: 0 25px 40px rgba(0,0,0,0.6);
+    animation: fadeIn 0.6s ease;
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    text-align: center;
+    font-size: 13px;
+    color: #8b949e;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,114,255,0.5);
+}
+
+/* DISCLAIMER */
+.disclaimer {
+    font-size: 11px;
+    color: #8b949e;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-box {
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 14px;
+    width: 300px;
+    text-align: center;
+    animation: popupIn 0.35s ease;
+}
+
+.popup-box h3 {
+    margin-bottom: 10px;
+}
+
+.password {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0a8f08;
+    margin: 10px 0;
+}
+
+.copy-btn {
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.close-btn {
+    margin-top: 10px;
+    background: #333;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 12px;
+    color: #8b949e;
+}
+
+/* ANIMATIONS */
+@keyframes popupIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Aadhar PDF Password</h2>
+    <div class="tagline">Instant • Secure • No data stored</div>
+
+    <input type="text" id="name" placeholder="Name (as per Aadhar)">
+    <input type="text" id="dob" placeholder="DOB (DD/MM/YYYY)" oninput="formatDOB(this)">
+
+    <button onclick="generate()">Generate Password</button>
+
+    <div class="disclaimer">
+        This tool does not store or share any personal data.
+        Generated password follows common Aadhar PDF rules.
+    </div>
+
+    <div class="footer">
+        Built with ❤️ for utility
+    </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h3>Your Password</h3>
+        <div class="password" id="passwordText"></div>
+        <button class="copy-btn" onclick="copyPassword()">Copy Password</button>
+        <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+function formatDOB(input) {
+    let value = input.value.replace(/\D/g, "");
+    if (value.length > 8) value = value.slice(0,8);
+
+    let formatted = "";
+    if (value.length > 0) formatted = value.substring(0,2);
+    if (value.length > 2) formatted += "/" + value.substring(2,4);
+    if (value.length > 4) formatted += "/" + value.substring(4,8);
+
+    input.value = formatted;
+}
+
+function generate() {
+    const name = document.getElementById("name").value.trim();
+    const dob = document.getElementById("dob").value.trim();
+
+    if (name.length < 4) {
+        alert("Name must contain at least 4 characters");
+        return;
+    }
+
+    if (dob.length !== 10) {
+        alert("Enter DOB in DD/MM/YYYY format");
+        return;
+    }
+
+    const password = name.substring(0,4).toUpperCase() + dob.substring(6,10);
+
+    document.getElementById("passwordText").innerText = password;
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+function copyPassword() {
+    const text = document.getElementById("passwordText").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Password copied to clipboard");
+}
+</script>
+
+</body>
+</html>
